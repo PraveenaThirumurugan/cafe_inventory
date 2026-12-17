@@ -1,47 +1,64 @@
 # Campus Cafe Inventory Manager
 
-A Java console program that manages up to 10 cafe products in memory. Add,
-display, restock, and duplicate products, or calculate the stock value and
-average price; inventory is cleared when the program exits.
+This is a simple Java console program for managing a campus cafe's inventory.
+It can store up to 10 products and lets the user add, display, restock, and
+duplicate them. It also calculates the total stock value and average price.
+The inventory is kept in memory, so it resets when the program exits.
 
-## Run
+## How to run
 
-Install a standard JDK, then run these commands from this folder:
+The `src` folder contains the Java source files. The `build` folder holds the
+compiled `.class` files and is created when you compile the project.
+
+With a JDK installed, open a terminal in the `cafe_inventory` folder and run:
 
 ```sh
-javac Product.java Main.java Warmup.java
-java Main
-java Warmup
+javac -d build src/Product.java src/Main.java src/Warmup.java
+java -cp build Main
+java -cp build Warmup
 ```
 
-Choose a menu number and follow the prompts. `output.txt` contains a sample
-session covering all menu options and an invalid product.
+Choose a menu option and follow the prompts. I saved a full test session in
+`output.txt`; it covers every menu option and includes an invalid product.
+The `build` folder is generated and does not need to be uploaded; compile the
+source files again using the command above whenever needed.
+
+## Warmup: predicted and actual output
+
+Before running `Warmup.java`, I predicted:
+
+```text
+7 5.0 130
+Two
+```
+
+The actual output was:
+
+```text
+7 5.0 -126
+Two
+Three
+```
+
+I thought the number would stay as `130` and only `Two` would print. The number
+becomes `-126` because a byte can only hold numbers from -128 to 127, and
+`Three` also prints because there is no `break` after case 2.
 
 ## Questions
 
-### What did you predict for Warmup.java, and what did it actually print?
-
-An example prediction is `7 5.0 130` followed by `Two`; replace this with your
-own prediction if it was different. The actual output is `7 5.0 -126`, then
-`Two` and `Three` on separate lines: casting 130 to a signed byte wraps it to
--126, and the missing `break` causes the switch to fall through.
-
 ### What is the difference between static `totalProducts` and instance `name`?
 
-`totalProducts` belongs to the `Product` class and is shared by all products;
-each constructor increments that one counter. Each product has its own `name`
-field, so assigning a new name to one product does not rename the others.
+`totalProducts` is shared by all products and counts how many were created.
+Each product has its own `name`, so changing one name does not change the others.
 
 ### What does the copy constructor do, and why does changing `p2.name` not change `p1.name`?
 
-The copy constructor creates a separate `Product`, copies the name, price and
-quantity from the original, and increments `totalProducts`. Reassigning
-`p2.name` changes only the new object's field; strings are immutable, and
-`p1.name` still refers to its original string.
+The copy constructor makes a new product with the same details as the original
+and increases `totalProducts`. Changing `p2.name` does not change `p1.name`
+because they are separate products.
 
 ### Why is `(int) average` required, and what happens to the decimal part?
 
-Converting a `double` to an `int` is a narrowing conversion that can lose
-information, so Java requires an explicit cast. The cast discards the decimal
-part toward zero (which is rounding down for the positive prices used here);
-values outside the `int` range are clamped to its limits.
+Java requires `(int)` because changing a `double` to an `int` can lose
+information. It removes the decimal part, so a positive average like `12.75`
+becomes `12`; numbers outside the `int` range are limited to its bounds.
